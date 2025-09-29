@@ -2,7 +2,7 @@ package main;
 
 import java.util.Objects;
 
-public class Hotel {
+public class Hotel implements Comparable<Hotel>{
     private final double rate;
     private final String name;
 
@@ -27,5 +27,15 @@ public class Hotel {
     @Override
     public int hashCode() {
         return Objects.hash(getRate(), name);
+    }
+
+    @Override
+    public int compareTo(Hotel o) {
+        return (int) (this.rate-o.rate);
+    }
+
+    @Override
+    public String toString() {
+        return this.name +":"+this.rate;
     }
 }

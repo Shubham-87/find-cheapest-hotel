@@ -1,5 +1,6 @@
 package main;
 
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -11,6 +12,7 @@ public class ReservationSystem {
     }
 
     public Hotel findCheapestHotel() {
-        return hotels.stream().sorted(Comparator.comparingDouble(Hotel::getRate)).findFirst().get();
+        Collections.sort(hotels);
+        return hotels.getFirst();
     }
 }
