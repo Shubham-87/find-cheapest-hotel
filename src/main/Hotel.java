@@ -2,7 +2,7 @@ package main;
 
 import java.util.Objects;
 
-public class Hotel {
+public class Hotel implements Comparable<Hotel> {
     private final double rate;
     private final String name;
 
@@ -13,6 +13,10 @@ public class Hotel {
 
     public double getRate() {
         return rate;
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override
@@ -27,5 +31,10 @@ public class Hotel {
     @Override
     public int hashCode() {
         return Objects.hash(getRate(), name);
+    }
+
+    @Override
+    public int compareTo(Hotel other) {
+        return Double.compare(this.rate, other.rate);
     }
 }
